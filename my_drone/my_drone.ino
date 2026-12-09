@@ -1,15 +1,10 @@
-// Your code lives here. Ask Codex to build it up, one step at a time.
-//
+// Gate Runner tilt controller.
 // Wiring: MPU6050 VCC -> 3V3, GND -> GND, SDA -> GPIO 21, SCL -> GPIO 22
-// Built-in LED: GPIO 2. Serial Monitor: 115200 baud.
-//
-// Stuck? Pick a checkpoint in the PlatformIO env switcher (bottom bar) and upload it.
-// Then ask Codex to copy that checkpoint into this file so you can carry on from there.
+// Serial output: roll/pitch/yaw in degrees at 115200 baud.
 
 #include <Arduino.h>
 #include <Wire.h>
 
-const int ledPin = 2;
 const uint8_t sensorAddress = 0x68;
 const float countsPerG = 16384.0f;
 const float countsPerDegreePerSecond = 131.0f;
@@ -104,7 +99,6 @@ void printOrientation() {
 }
 
 void setup() {
-  pinMode(ledPin, OUTPUT);
   Serial.begin(115200);
 
   Wire.begin(21, 22, 100000);
@@ -115,8 +109,6 @@ void setup() {
 }
 
 void loop() {
-  // Blink without waiting half a second between gyro readings.
-  digitalWrite(ledPin, millis() % 1000 < 500 ? HIGH : LOW);
   if (updateOrientation()) {
     printOrientation();
   }
